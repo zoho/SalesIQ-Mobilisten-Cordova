@@ -1,0 +1,173 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Mobilisten Sample App — Design Tokens (Cordova)
+   GENERATED from design-tokens.json v1.0.0 (reference mockups v2.1).
+   Single source of truth for color/type/spacing/radius/sizing — do NOT hardcode.
+
+   Modes:
+     • Light values live on :root.
+     • Dark values apply via @media (prefers-color-scheme: dark) AND via a manual
+       [data-theme="dark"] override (Settings > Appearance). [data-theme="light"]
+       forces light even under a dark OS.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+    /* ── Color · light ──────────────────────────────────────────────────── */
+    --color-primary: #2E63F6;
+    --color-on-primary: #FFFFFF;
+    --color-secondary: #12A06E;
+    --color-accent: #D8722F;
+    --color-danger: #E24B4A;
+    --color-success: #12A06E;
+    --color-warning: #D8722F;
+
+    --color-page: #FBFBFD;
+    --color-card: #FFFFFF;
+    --color-card-alt: #F6F7F9;
+    --color-border: #ECEEF2;
+    --color-border-subtle: #F1F2F5;
+    --color-hairline: #EFF1F5;
+
+    --color-text-primary: #0B1220;
+    --color-text-secondary: #6E7683;
+    --color-text-tertiary: #9098A3;
+
+    --color-tint-primary: #EAF0FF;
+    --color-tint-secondary: #E7F7F0;
+    --color-tint-accent: #FBEFE6;
+    --color-tint-danger: #FCEBEB;
+
+    --color-segment-track: #EFF1F5;
+    --color-segment-thumb: #FFFFFF;
+    --color-switch-on: #12A06E;
+    --color-switch-off: #ECEEF2;
+    --color-result-block-bg: #F6F7F9;
+
+    /* ── Typography ─────────────────────────────────────────────────────── */
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace;
+    --font-weight-regular: 400;
+    --font-weight-medium: 600;
+
+    --type-large-title-size: 28px;
+    --type-large-title-spacing: -0.6px;
+    --type-title-size: 20px;
+    --type-title-spacing: -0.3px;
+    --type-headline-size: 16px;
+    --type-body-size: 15px;
+    --type-subhead-size: 13px;
+    --type-caption-size: 12px;
+    --type-section-label-size: 11px;
+    --type-section-label-spacing: 1px;
+    --type-mono-size: 12px;
+
+    /* ── Spacing ────────────────────────────────────────────────────────── */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 12px;
+    --space-lg: 16px;
+    --space-xl: 20px;
+    --space-xxl: 24px;
+    --space-xxxl: 32px;
+
+    /* ── Radius ─────────────────────────────────────────────────────────── */
+    --radius-control: 13px;
+    --radius-card: 16px;
+    --radius-icon: 10px;
+    --radius-input: 12px;
+    --radius-pill: 100px;
+
+    /* ── Sizing ─────────────────────────────────────────────────────────── */
+    --size-touch: 44px;
+    --size-icon-box: 34px;
+    --size-icon-glyph: 19px;
+    --size-list-row-min: 52px;
+    --size-button-height: 48px;
+    --size-switch-w: 44px;
+    --size-switch-h: 27px;
+
+    /* ── Elevation ──────────────────────────────────────────────────────── */
+    --elevation-card: 0 1px 2px rgba(16, 24, 48, 0.05);
+    --elevation-button-primary: 0 4px 12px rgba(46, 99, 246, 0.28);
+    --elevation-segment-thumb: 0 1px 3px rgba(16, 24, 48, 0.14);
+
+    color-scheme: light;
+}
+
+/* ── Color · dark (shared token block) ──────────────────────────────────── */
+:root[data-theme="dark"] {
+    --color-primary: #5A86FF;
+    --color-on-primary: #FFFFFF;
+    --color-secondary: #35C79A;
+    --color-accent: #F0955A;
+    --color-danger: #F0706F;
+    --color-success: #35C79A;
+    --color-warning: #F0955A;
+
+    --color-page: #0B1220;
+    --color-card: #151B2B;
+    --color-card-alt: #1B2233;
+    --color-border: #232B3E;
+    --color-border-subtle: #1E2536;
+    --color-hairline: #1E2537;
+
+    --color-text-primary: #F4F6FA;
+    --color-text-secondary: #A0A8B8;
+    --color-text-tertiary: #6E7788;
+
+    --color-tint-primary: #17233F;
+    --color-tint-secondary: #123027;
+    --color-tint-accent: #33251A;
+    --color-tint-danger: #3A1D1D;
+
+    --color-segment-track: #1B2233;
+    --color-segment-thumb: #2B344B;
+    --color-switch-on: #35C79A;
+    --color-switch-off: #232B3E;
+    --color-result-block-bg: #1B2233;
+
+    --elevation-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --elevation-button-primary: 0 4px 12px rgba(46, 99, 246, 0.28);
+    --elevation-segment-thumb: 0 1px 3px rgba(0, 0, 0, 0.3);
+
+    color-scheme: dark;
+}
+
+/* Follow OS by default when no manual override is set. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --color-primary: #5A86FF;
+        --color-on-primary: #FFFFFF;
+        --color-secondary: #35C79A;
+        --color-accent: #F0955A;
+        --color-danger: #F0706F;
+        --color-success: #35C79A;
+        --color-warning: #F0955A;
+
+        --color-page: #0B1220;
+        --color-card: #151B2B;
+        --color-card-alt: #1B2233;
+        --color-border: #232B3E;
+        --color-border-subtle: #1E2536;
+        --color-hairline: #1E2537;
+
+        --color-text-primary: #F4F6FA;
+        --color-text-secondary: #A0A8B8;
+        --color-text-tertiary: #6E7788;
+
+        --color-tint-primary: #17233F;
+        --color-tint-secondary: #123027;
+        --color-tint-accent: #33251A;
+        --color-tint-danger: #3A1D1D;
+
+        --color-segment-track: #1B2233;
+        --color-segment-thumb: #2B344B;
+        --color-switch-on: #35C79A;
+        --color-switch-off: #232B3E;
+        --color-result-block-bg: #1B2233;
+
+        --elevation-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+        --elevation-segment-thumb: 0 1px 3px rgba(0, 0, 0, 0.3);
+
+        color-scheme: dark;
+    }
+}

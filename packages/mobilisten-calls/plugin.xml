@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='utf-8'?>
+<plugin id="@cordova-zohosalesiq/mobilisten-calls" version="1.0.0"
+    xmlns="http://apache.org/cordova/ns/plugins/1.0">
+    <name>ZohoSalesIQCalls</name>
+    <description>Calls module for the Cordova Zoho SalesIQ Mobilisten plugin. Provides voice calling APIs on top of the Mobilisten SDK.</description>
+
+    <!-- The iOS sources need cordova-ios 8: its template sets the Swift version, the iOS 15 deployment
+         target the pods need, and the UIScene lifecycle that apps built with the latest iOS SDK must use.
+         The Android SDK needs cordova-android 15: its Kotlin, Gradle plugin and SDK 36 versions are the
+         first that build the SDK's libraries, and SDK 36 is the target level Google Play requires. -->
+    <engines>
+        <engine name="cordova-ios" version=">=8.0.0" />
+        <engine name="cordova-android" version=">=15.0.0" />
+    </engines>
+
+    <dependency id="@cordova-zohosalesiq/mobilisten-core" version="^1.0.0" />
+    <dependency id="@cordova-zohosalesiq/mobilisten" version="^9.0.0" />
+
+    <js-module name="ZohoSalesIQCalls" src="www/ZohoSalesIQCalls.js">
+        <clobbers target="ZohoSalesIQCalls" />
+    </js-module>
+
+    <platform name="ios">
+        <podspec>
+            <config>
+                <source url="https://github.com/CocoaPods/Specs.git" />
+            </config>
+            <pods use-frameworks="true">
+                <pod name="MobilistenCalls" spec="1.3.5" />
+            </pods>
+        </podspec>
+        <config-file parent="/*" target="config.xml">
+            <feature name="ZohoSalesIQCallsPlugin">
+                <param name="ios-package" value="ZohoSalesIQCallsPlugin" />
+                <param name="onload" value="true" />
+            </feature>
+        </config-file>
+        <source-file src="src/ios/ZohoSalesIQCallsPlugin.swift" />
+
+        <!-- Link PushKit so VoIP push registration (PKPushRegistry / PKPushRegistryDelegate) resolves. -->
+        <framework src="PushKit.framework" />
+
+        <!-- PushKit hook. Cordova owns the generated AppDelegate, so this ObjC handler registers from
+             +load for UIApplicationDidFinishLaunchingNotification, stands up a retained PKPushRegistry,
+             and forwards the VoIP token and payloads to the Calls SDK. -->
+        <header-file src="src/ios/SIQVoIPPushHandler.h" />
+        <source-file src="src/ios/SIQVoIPPushHandler.m" />
+
+        <!-- Calls need these keys. Without a usage description, iOS ends the app the first time a call
+             uses the microphone or looks for a Bluetooth headset. Set your own text with the
+             MICROPHONE_USAGE_DESCRIPTION and BLUETOOTH_USAGE_DESCRIPTION plugin variables, or override
+             the keys with edit-config in the app's config.xml, which wins. -->
+        <preference name="MICROPHONE_USAGE_DESCRIPTION" default="Required for voice calls." />
+        <preference name="BLUETOOTH_USAGE_DESCRIPTION" default="Required to use a Bluetooth headset during voice calls." />
+        <config-file target="*-Info.plist" parent="NSMicrophoneUsageDescription">
+            <string>$MICROPHONE_USAGE_DESCRIPTION</string>
+        </config-file>
+        <config-file target="*-Info.plist" parent="NSBluetoothAlwaysUsageDescription">
+            <string>$BLUETOOTH_USAGE_DESCRIPTION</string>
+        </config-file>
+        <!-- voip lets an incoming call wake the app through PushKit, remote-notification keeps push
+             wake-ups working, and audio keeps the call audio playing after the visitor leaves the app.
+             Cordova merges these with the app's own background modes. -->
+        <config-file target="*-Info.plist" parent="UIBackgroundModes">
+            <array>
+                <string>audio</string>
+                <string>remote-notification</string>
+                <string>voip</string>
+            </array>
+        </config-file>
+    </platform>
+
+    <platform name="android">
+        <framework custom="true" src="src/android/zohosalesiq-calls.gradle" type="gradleReference" />
+        <config-file parent="/*" target="res/xml/config.xml">
+            <feature name="ZohoSalesIQCallsPlugin">
+                <param name="android-package" value="com.zohosalesiq.mobilisten.calls.ZohoSalesIQCallsPlugin" />
+                <!-- Loads the plugin at app start, so the SDK listeners are registered before initialize(). -->
+                <param name="onload" value="true" />
+            </feature>
+        </config-file>
+        <config-file parent="/*" target="AndroidManifest.xml" />
+        <source-file src="src/android/ZohoSalesIQCallsPlugin.kt" target-dir="java/com/zohosalesiq/mobilisten/calls" />
+    </platform>
+</plugin>

@@ -1,2 +1,17 @@
+# Dependencies
+/node_modules/
 
+# macOS
 .DS_Store
+
+# IDE folders
+.idea/
+.vscode/
+**/.DS_Store
+
+# API diff generator output (tools/api-diff)
+/tools/api-diff/out/
+
+# Gradle wrapper JAR: kept locally so ./gradlew works, excluded from the repo (codecheck: restricted binary).
+# Regenerate on a fresh clone, after `npx cap sync android`, with: gradle wrapper --gradle-version 8.14.3
+example/capacitor/android/gradle/wrapper/gradle-wrapper.jar

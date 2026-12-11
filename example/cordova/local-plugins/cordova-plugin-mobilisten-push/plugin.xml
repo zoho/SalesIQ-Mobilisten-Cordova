@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        id="cordova-plugin-mobilisten-push" version="1.0.0">
+    <name>Mobilisten Push (sample)</name>
+    <description>Sample-app NATIVE push wiring for Zoho SalesIQ Mobilisten. Android: an FCM service that
+        forwards messages + token to the SDK (mirrors the Flutter/RN samples). iOS: a handler that
+        registers the APNs device token with the SDK, with APNs directly and no Firebase. Firebase deps and the
+        google-services plugin come from cordova-plugin-firebase-messaging in the Cordova sample;
+        src/android/mobilisten-push.gradle also adds Firebase Messaging for the Capacitor sample. Which FCM service is active
+        (this one for "native" mode vs the firebase plugin's for "js" mode) is selected per the
+        SIQPushMode preference by hooks/after_prepare/020-push-mode.js.</description>
+    <license>Apache-2.0</license>
+
+    <platform name="android">
+        <!-- Resolve the orphaned ShortcutBadger 1.1.22 (firebase-messaging transitive dep). -->
+        <framework src="src/android/mobilisten-push.gradle" custom="true" type="gradleReference" />
+        <source-file src="src/android/MobilistenFirebaseMessagingService.java"
+                     target-dir="src/com/zoho/salesiq/mobilisten/showcase" />
+        <config-file target="AndroidManifest.xml" parent="/manifest/application">
+            <service android:name="com.zoho.salesiq.mobilisten.showcase.MobilistenFirebaseMessagingService"
+                     android:exported="false">
+                <intent-filter>
+                    <action android:name="com.google.firebase.MESSAGING_EVENT" />
+                </intent-filter>
+            </service>
+        </config-file>
+    </platform>
+
+    <platform name="ios">
+        <!-- APNs directly, without Firebase: passes the app's APNs device token to the SDK in native code. -->
+        <source-file src="src/ios/SIQAPNsPushHandler.m" />
+        <!-- The handler imports Mobilisten. Cordova already has the pod from the SalesIQ plugin, but
+             Capacitor builds each plugin against its own pods, so name it here too. -->
+        <podspec>
+            <config>
+                <source url="https://github.com/CocoaPods/Specs.git" />
+            </config>
+            <pods use-frameworks="true">
+                <pod name="Mobilisten" spec="11.1.0" />
+            </pods>
+        </podspec>
+    </platform>
+</plugin>

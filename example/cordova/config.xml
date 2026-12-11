@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.zoho.salesiq.mobilisten.showcase" version="1.0.0"
+    xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <name>MobilistenQA</name>
+    <description>QA manual-testing harness for the @cordova-zohosalesiq/mobilisten plugin family (core, mobilisten, mobilisten-calls).</description>
+    <author email="support@zohosalesiq.com" href="https://www.zoho.com/salesiq/">Zoho SalesIQ</author>
+
+    <content src="index.html" />
+
+    <!-- Compile the sample app's TypeScript (src/ → www/js/) before every build. -->
+    <hook type="before_prepare" src="hooks/before_prepare/010-compile-typescript.js" />
+
+    <!-- Push-mode selector (native|js): keeps/strips the matching FCM service (see src/config/push.ts). -->
+    <hook type="after_prepare" src="hooks/after_prepare/020-push-mode.js" />
+    <!-- Copy committed Android res overrides (e.g. internal test-flag bool.xml) into the generated app. -->
+    <hook type="after_prepare" src="hooks/after_prepare/030-copy-android-res.js" />
+    <!-- iOS: raise every CocoaPods target to the minimum deployment target recent Xcode accepts. -->
+    <hook type="after_prepare" src="hooks/after_prepare/040-ios-pod-deployment-target.js" />
+    <!-- iOS: make Firebase optional (gate FIRApp.configure on GoogleService-Info.plist; bundle it if present). -->
+    <hook type="after_prepare" src="hooks/after_prepare/050-ios-firebase.js" />
+
+    <!-- Runtime notification permission: the sample requests POST_NOTIFICATIONS on Android 13+ via
+         cordova-plugin-android-permissions (spec below). Fetched at `cordova prepare`/build time. -->
+    <plugin name="cordova-plugin-android-permissions" spec="^1.1.5" />
+
+    <access origin="*" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+    <allow-intent href="tel:*" />
+    <allow-intent href="sms:*" />
+    <allow-intent href="mailto:*" />
+    <allow-intent href="geo:*" />
+
+    <preference name="DisallowOverscroll" value="true" />
+    <preference name="BackupWebStorage" value="none" />
+    <preference name="SplashMaintainAspectRatio" value="true" />
+    <preference name="FadeSplashScreenDuration" value="300" />
+    <preference name="SplashShowOnlyFirstTime" value="false" />
+    <preference name="SplashScreen" value="screen" />
+    <preference name="SplashScreenDelay" value="0" />
+
+    <!-- Push integration mode: "native" (app FCM service -> SDK) or "js" (firebase-messaging -> JS -> SDK).
+         Keep in sync with PUSH_MODE in src/config/push.ts. -->
+    <preference name="SIQPushMode" value="native" />
+
+
+    <platform name="android">
+        <preference name="android-minSdkVersion" value="24" />
+        <!-- Google Play requires apps and updates to target Android 16 (API level 36) since 31 August 2026. -->
+        <preference name="android-targetSdkVersion" value="36" />
+        <preference name="android-compileSdkVersion" value="36" />
+        <preference name="AndroidXEnabled" value="true" />
+        <preference name="GradlePluginKotlinEnabled" value="true" />
+        <preference name="GradlePluginKotlinVersion" value="2.1.0" />
+        <preference name="AndroidWindowSplashScreenAnimatedIcon" value="res/screen/android/splash.png" />
+        <allow-intent href="market:*" />
+
+        <!-- Android 13+ (API 33) runtime notification permission. Declared here so the runtime prompt
+             (requested via cordova-plugin-android-permissions) can be shown. Harmless on older APIs. -->
+        <config-file target="AndroidManifest.xml" parent="/manifest">
+            <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+        </config-file>
+
+        <!-- These two call permissions are optional, and Google Play restricts them, so the app adds them only when
+             it needs them: USE_FULL_SCREEN_INTENT shows an incoming call over the lock screen (calling
+             must be a core feature of the app, with a Play Console declaration), and
+             SYSTEM_ALERT_WINDOW lets the floating call view show over other apps. -->
+        <config-file target="AndroidManifest.xml" parent="/manifest">
+            <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+            <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+        </config-file>
+
+        <!-- The app's Gradle additions (the Zoho Maven repository). Cordova applies the file after every plugin's. -->
+        <resource-file src="build-extras.gradle" target="app/build-extras.gradle" />
+
+        <!-- The app's Application class. It registers the SalesIQ plugins' callbacks at process start, so a push
+             that starts the app without its activity still reaches them. -->
+        <resource-file src="native/android/MainApplication.kt"
+                       target="app/src/main/java/com/zoho/salesiq/mobilisten/showcase/MainApplication.kt" />
+        <edit-config file="app/src/main/AndroidManifest.xml" target="/manifest/application" mode="merge">
+            <application android:name="com.zoho.salesiq.mobilisten.showcase.MainApplication" />
+        </edit-config>
+    </platform>
+
+    <platform name="ios">
+        <!-- Status bar: cordova-plugin-statusbar is scoped to iOS only. On Android (cordova-android 15+)
+             the platform ships a built-in SystemBarPlugin and handles edge-to-edge window insets itself;
+             installing the legacy plugin there fights that model and leaves content under the status bar. -->
+        <plugin name="cordova-plugin-statusbar" spec="^4.0.0" />
+        <preference name="StatusBarOverlaysWebView" value="false" />
+        <preference name="StatusBarStyle" value="default" />
+        <preference name="deployment-target" value="15.0" />
+        <preference name="SwiftVersion" value="5.0" />
+        <preference name="UseSwiftLanguageVersion" value="5.0" />
+        <allow-intent href="itms:*" />
+        <allow-intent href="itms-apps:*" />
+        <edit-config file="*-Info.plist" mode="merge" target="NSCameraUsageDescription">
+            <string>Required to share photos and video with the agent during chat.</string>
+        </edit-config>
+        <edit-config file="*-Info.plist" mode="merge" target="NSMicrophoneUsageDescription">
+            <string>Required for voice calls and audio messages.</string>
+        </edit-config>
+        <edit-config file="*-Info.plist" mode="merge" target="NSPhotoLibraryUsageDescription">
+            <string>Required to share images with the agent during chat.</string>
+        </edit-config>
+        <edit-config file="*-Info.plist" mode="merge" target="NSPhotoLibraryAddUsageDescription">
+            <string>Required to save images from the chat to your photo library.</string>
+        </edit-config>
+        <edit-config file="*-Info.plist" mode="merge" target="NSBluetoothAlwaysUsageDescription">
+            <string>Required to use a Bluetooth headset during voice calls.</string>
+        </edit-config>
+        <edit-config file="*-Info.plist" mode="merge" target="NSLocationWhenInUseUsageDescription">
+            <string>Used to share location with the agent on request.</string>
+        </edit-config>
+
+        <!-- Push/VoIP background execution (parity with the RN sample's Info.plist). "remote-notification"
+             keeps chat push wake-ups working; "voip" lets an incoming SalesIQ call wake the app via
+             PushKit even when backgrounded/terminated; "audio" keeps call audio playing after the
+             visitor leaves the app. cordova-ios merges this into *-Info.plist. -->
+        <config-file target="*-Info.plist" parent="UIBackgroundModes">
+            <array>
+                <string>audio</string>
+                <string>remote-notification</string>
+                <string>voip</string>
+            </array>
+        </config-file>
+
+        <!-- Push Notifications capability (aps-environment). cordova-ios auto-generates
+             Entitlements-Debug.plist / Entitlements-Release.plist and wires them to the matching build
+             configs; config-file merges the key in. "development" uses the APNs sandbox for debug;
+             "production" is used for release/TestFlight/App Store. Requires a paid Apple Developer
+             account + an App ID with Push Notifications enabled to actually run on device. -->
+        <config-file target="*/Entitlements-Debug.plist" parent="aps-environment">
+            <string>development</string>
+        </config-file>
+        <config-file target="*/Entitlements-Release.plist" parent="aps-environment">
+            <string>production</string>
+        </config-file>
+
+        <!-- Sample resources: the CallKit icon for ZohoSalesIQCalls.setCallKitIcon (Calls screen), the
+             string overrides for ZohoSalesIQ.registerLocalizationFileForiOS (Core & Config screen), and the
+             flag list that ZohoSalesIQ.updateConfiguration needs on iOS (Core & Config screen). -->
+        <resource-file src="res/ios/SalesIQCallKitIcon.png" target="SalesIQCallKitIcon.png" />
+        <resource-file src="res/ios/MobilistenLocalizable.strings" target="MobilistenLocalizable.strings" />
+        <resource-file src="res/ios/MobilistenConfiguration.plist" target="MobilistenConfiguration.plist" />
+    </platform>
+</widget>

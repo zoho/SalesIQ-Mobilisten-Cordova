@@ -1,0 +1,41 @@
+{
+  "name": "@cordova-zohosalesiq/mobilisten-core",
+  "version": "1.0.0",
+  "description": "Core module for the Cordova Zoho SalesIQ Mobilisten plugin. Provides shared JS types, enums, helpers, and the underlying MobilistenCore native dependency used by @cordova-zohosalesiq/mobilisten and @cordova-zohosalesiq/mobilisten-calls.",
+  "types": "www/ZohoSalesIQCore.d.ts",
+  "files": [
+    "plugin.xml",
+    "src",
+    "www"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/no-i18n.mjs www/ZohoSalesIQCore.js",
+    "watch": "tsc -p tsconfig.json --watch"
+  },
+  "cordova": {
+    "id": "@cordova-zohosalesiq/mobilisten-core",
+    "platforms": [
+      "ios",
+      "android"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zoho/SalesIQ-Mobilisten-Cordova.git"
+  },
+  "keywords": [
+    "ecosystem:cordova",
+    "cordova-ios",
+    "cordova-android",
+    "chat-sdk",
+    "mobilisten",
+    "mobilisten-core",
+    "salesiq",
+    "zoho"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,19 @@
+// ShortcutBadger 1.1.22 — a transitive dependency of cordova-plugin-firebase-messaging (used for
+// launcher app-icon badge counts) — was published only to jcenter, which has shut down, so it is no
+// longer available on Maven Central or Google's Maven. Resolve it from a mirror that still hosts it,
+// scoped to just this one artifact via repository content filtering so nothing else routes through
+// the mirror.
+repositories {
+    maven {
+        url "https://maven.aliyun.com/repository/public"
+        content { includeModule("me.leolin", "ShortcutBadger") }
+    }
+}
+
+// MobilistenFirebaseMessagingService extends FirebaseMessagingService. In the Cordova sample,
+// cordova-plugin-firebase-messaging adds the same library with this BOM version (32.5.0, its
+// ANDROID_FIREBASE_BOM_VERSION). The Capacitor sample has no such plugin, so add it here.
+dependencies {
+    implementation platform("com.google.firebase:firebase-bom:32.5.0")
+    implementation "com.google.firebase:firebase-messaging"
+}

@@ -1,0 +1,45 @@
+PODS:
+  - Capacitor (8.6.3):
+    - CapacitorCordova
+  - CapacitorCordova (8.6.3)
+  - CordovaPlugins (8.6.3):
+    - CapacitorCordova
+  - CordovaPluginsStatic (8.6.3):
+    - CapacitorCordova
+    - Mobilisten (= 11.1.0)
+    - MobilistenCalls (= 1.3.5)
+  - Mobilisten (11.1.0)
+  - MobilistenCalls (1.3.5)
+
+DEPENDENCIES:
+  - "Capacitor (from `../../node_modules/@capacitor/ios`)"
+  - "CapacitorCordova (from `../../node_modules/@capacitor/ios`)"
+  - CordovaPlugins (from `../capacitor-cordova-ios-plugins`)
+  - CordovaPluginsStatic (from `../capacitor-cordova-ios-plugins`)
+
+SPEC REPOS:
+  trunk:
+    - Mobilisten
+    - MobilistenCalls
+
+EXTERNAL SOURCES:
+  Capacitor:
+    :path: "../../node_modules/@capacitor/ios"
+  CapacitorCordova:
+    :path: "../../node_modules/@capacitor/ios"
+  CordovaPlugins:
+    :path: "../capacitor-cordova-ios-plugins"
+  CordovaPluginsStatic:
+    :path: "../capacitor-cordova-ios-plugins"
+
+SPEC CHECKSUMS:
+  Capacitor: 25815a259c80262559f9948d4e0f9513e242cea2
+  CapacitorCordova: f626648e769cb79faff38be441cc1b658665985a
+  CordovaPlugins: 128f32ad15eee78b5326aebf7be5c7be88b22adc
+  CordovaPluginsStatic: 30455d77592303b20f749af0e6a1b7f926836f05
+  Mobilisten: ac2e0dac5e5f066ee691255431153c4e3e4708a9
+  MobilistenCalls: 91ef93cd5523a39df936785bc0cfe521e572a3d6
+
+PODFILE CHECKSUM: f721759acfcef7f55865efb60dbb789cfbd9e1f5
+
+COCOAPODS: 1.16.2

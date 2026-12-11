@@ -1,0 +1,7 @@
+// The app's own additions to its Android build. config.xml copies this file to
+// platforms/android/app/build-extras.gradle, and Cordova applies it after every plugin's Gradle file.
+//
+// The SalesIQ plugins do not add the Zoho Maven repository, so the app adds it here.
+repositories {
+    maven { url "https://maven.zohodl.com" }
+}

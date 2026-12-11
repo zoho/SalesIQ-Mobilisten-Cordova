@@ -1,0 +1,12 @@
+{
+  "appId": "com.zoho.salesiq.mobilisten.showcase",
+  "appName": "MobilistenQA",
+  "webDir": "../cordova/www",
+  "cordova": {
+    "preferences": {
+      "SIQPushMode": "native",
+      "GradlePluginKotlinEnabled": "true",
+      "GradlePluginKotlinVersion": "2.1.0"
+    }
+  }
+}

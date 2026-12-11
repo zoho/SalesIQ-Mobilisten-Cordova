@@ -1,0 +1,42 @@
+{
+  "name": "@cordova-zohosalesiq/mobilisten-calls",
+  "version": "1.0.0",
+  "description": "Calls module for the Cordova Zoho SalesIQ Mobilisten plugin. Provides voice calling APIs on top of the Mobilisten SDK. Depends on @cordova-zohosalesiq/mobilisten-core.",
+  "types": "www/ZohoSalesIQCalls.d.ts",
+  "files": [
+    "plugin.xml",
+    "src",
+    "www"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node ../mobilisten-core/scripts/no-i18n.mjs www/ZohoSalesIQCalls.js",
+    "watch": "tsc -p tsconfig.json --watch"
+  },
+  "cordova": {
+    "id": "@cordova-zohosalesiq/mobilisten-calls",
+    "platforms": [
+      "ios",
+      "android"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zoho/SalesIQ-Mobilisten-Cordova.git"
+  },
+  "keywords": [
+    "ecosystem:cordova",
+    "cordova-ios",
+    "cordova-android",
+    "chat-sdk",
+    "mobilisten",
+    "mobilisten-calls",
+    "voice-call",
+    "salesiq",
+    "zoho"
+  ],
+  "license": "MIT"
+}

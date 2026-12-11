@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<plugin id="@cordova-zohosalesiq/mobilisten" version="9.0.0"
+    xmlns="http://apache.org/cordova/ns/plugins/1.0">
+    <name>ZohoSalesIQ</name>
+    <description>Cordova plugin for the Zoho SalesIQ Mobilisten SDK (chat, launcher, visitor, FAQ, knowledge base, notifications, themes).</description>
+
+    <!-- The iOS sources need cordova-ios 8: its template sets the Swift version, the iOS 15 deployment
+         target the pods need, and the UIScene lifecycle that apps built with the latest iOS SDK must use.
+         The Android SDK needs cordova-android 15: its Kotlin, Gradle plugin and SDK 36 versions are the
+         first that build the SDK's libraries, and SDK 36 is the target level Google Play requires. -->
+    <engines>
+        <engine name="cordova-ios" version=">=8.0.0" />
+        <engine name="cordova-android" version=">=15.0.0" />
+    </engines>
+
+    <dependency id="@cordova-zohosalesiq/mobilisten-core" version="^1.0.0" />
+
+    <js-module name="ZohoSalesIQ" src="www/ZohoSalesIQ.js">
+        <clobbers target="ZohoSalesIQ" />
+    </js-module>
+    <js-module name="SIQTheme" src="www/SIQTheme.js">
+        <clobbers target="SIQTheme" />
+    </js-module>
+
+    <platform name="ios">
+        <podspec>
+            <config>
+                <source url="https://github.com/CocoaPods/Specs.git" />
+            </config>
+            <pods use-frameworks="true">
+                <pod name="Mobilisten" spec="11.1.0" />
+            </pods>
+        </podspec>
+        <config-file parent="/*" target="config.xml">
+            <feature name="ZohoSalesIQPlugin">
+                <param name="ios-package" value="ZohoSalesIQPlugin" />
+                <param name="onload" value="true" />
+            </feature>
+        </config-file>
+        <source-file src="src/ios/ZohoSalesIQPlugin.m" />
+    </platform>
+
+    <platform name="android">
+        <framework custom="true" src="src/android/zohosalesiq.gradle" type="gradleReference" />
+        <config-file parent="/*" target="res/xml/config.xml">
+            <feature name="ZohoSalesIQPlugin">
+                <param name="android-package" value="com.zohosalesiq.mobilisten.ZohoSalesIQPlugin" />
+                <!-- Loads the plugin at app start, so the SDK listeners are registered before initialize(). -->
+                <param name="onload" value="true" />
+            </feature>
+        </config-file>
+        <config-file parent="/*" target="AndroidManifest.xml" />
+        <source-file src="src/android/ZohoSalesIQPlugin.java" target-dir="src/com/zohosalesiq/mobilisten" />
+    </platform>
+</plugin>

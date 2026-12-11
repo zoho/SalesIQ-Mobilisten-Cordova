@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- On iOS, updateConfiguration changes a flag only if it is listed here. Every flag that the
+	     plugin maps is listed with the SDK's default value, so the sample can change any of them. -->
+	<key>FLAGS</key>
+	<dict>
+		<key>BINARY_CONVERSATION_HAPPINESS_RATING</key>
+		<false/>
+		<key>CHAT_BOT_CAROUSEL_CARD_ORIENTATION</key>
+		<string>horizontal</string>
+		<key>CHAT_BOT_CAROUSEL_CARD_IMAGE_VISIBILITY</key>
+		<true/>
+		<key>FALLBACK_DEPARTMENTS_ON_REOPEN_IF_OFFLINE</key>
+		<false/>
+		<key>HIDE_CREDIT_CARD_MASKING_CONSENT_ALERT</key>
+		<false/>
+		<key>INCLUDE_VISITORINFO_WITH_DISPLAYFIELDS</key>
+		<true/>
+		<key>GET_SECRET_FIELDS_TIMEOUT</key>
+		<integer>2</integer>
+		<key>GET_DISPLAY_FIELDS_TIMEOUT</key>
+		<integer>2</integer>
+		<key>DONT_NEED_HOMEPAGE_IN_START_FLOW</key>
+		<false/>
+		<key>TRACK_STORAGE_SPACE</key>
+		<false/>
+		<key>TRACK_APP_INSTALLED_TIME</key>
+		<false/>
+		<key>TRACK_APP_UPDATED_TIME</key>
+		<false/>
+		<key>SHOW_END_SESSION_IN_INAPP_NOTIFICATION</key>
+		<false/>
+	</dict>
+</dict>
+</plist>

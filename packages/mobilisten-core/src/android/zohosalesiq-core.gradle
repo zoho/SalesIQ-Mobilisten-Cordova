@@ -1,0 +1,16 @@
+repositories {
+    google()
+    mavenCentral()
+}
+
+dependencies {
+    api "com.zoho.salesiq:mobilisten-core:0.1.7"
+    implementation "com.google.code.gson:gson:2.11.0"
+}
+
+// Adds the plugin's R8 keep rules to every build type. plugin.xml copies the file to the app's
+// src/main folder. The rules matter only when the app minifies its release build.
+def zohoSalesIQProguardRules = file("src/main/zohosalesiq-proguard-rules.pro")
+if (zohoSalesIQProguardRules.exists()) {
+    android.buildTypes.configureEach { proguardFile zohoSalesIQProguardRules }
+}

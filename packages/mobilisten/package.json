@@ -1,0 +1,44 @@
+{
+  "name": "@cordova-zohosalesiq/mobilisten",
+  "version": "9.0.0",
+  "description": "Cordova plugin for the Zoho SalesIQ Mobilisten SDK (chat, launcher, visitor, FAQ, knowledge base, notifications, themes). Depends on @cordova-zohosalesiq/mobilisten-core.",
+  "cordova": {
+    "id": "@cordova-zohosalesiq/mobilisten",
+    "platforms": [
+      "ios",
+      "android"
+    ]
+  },
+  "types": "www/ZohoSalesIQ.d.ts",
+  "files": [
+    "plugin.xml",
+    "src",
+    "www"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/bundle.mjs",
+    "watch": "tsc -p tsconfig.json --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zoho/SalesIQ-Mobilisten-Cordova.git"
+  },
+  "keywords": [
+    "ecosystem:cordova",
+    "cordova-ios",
+    "cordova-android",
+    "chat-sdk",
+    "mobilisten",
+    "support-sdk",
+    "customer-support",
+    "inapp-support",
+    "chat",
+    "salesiq",
+    "zoho"
+  ],
+  "license": "MIT"
+}

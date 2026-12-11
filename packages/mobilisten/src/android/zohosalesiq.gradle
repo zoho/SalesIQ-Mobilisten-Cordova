@@ -1,0 +1,12 @@
+repositories {
+    google()
+    mavenCentral()
+}
+
+dependencies {
+    api "com.zoho.salesiq:mobilisten:9.1.0"
+    implementation "com.google.code.gson:gson:2.11.0"
+    // koin is a runtime-scoped transitive dependency of mobilisten; javac needs it on the
+    // compile classpath to resolve types referenced from the SDK's public surface.
+    compileOnly "io.insert-koin:koin-core:4.1.1"
+}

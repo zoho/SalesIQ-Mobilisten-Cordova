@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: gap:; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: blob: content: https: http:; media-src *; connect-src 'self' https: wss: ws: data: blob:;" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="msapplication-tap-highlight" content="no" />
+    <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Mobilisten</title>
+
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+    <div id="app-root">
+        <main id="page-content"></main>
+    </div>
+    <div id="toast-host" aria-live="polite"></div>
+
+    <script src="cordova.js"></script>
+    <script src="js/icons.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/eventLog.js"></script>
+    <script src="js/pushStatus.js"></script>
+    <script src="js/config/push.js"></script>
+    <script src="js/credentials.local.js" onerror="this.remove()"></script>
+    <script src="js/pages/home.js"></script>
+    <script src="js/pages/core.js"></script>
+    <script src="js/pages/launcher.js"></script>
+    <script src="js/pages/visitor.js"></script>
+    <script src="js/pages/chat.js"></script>
+    <script src="js/pages/calls.js"></script>
+    <script src="js/pages/knowledgeBase.js"></script>
+    <script src="js/pages/homepage.js"></script>
+    <script src="js/pages/notifications.js"></script>
+    <script src="js/pages/events.js"></script>
+    <script src="js/pages/settings.js"></script>
+    <script src="js/pages/detail.js"></script>
+    <script src="js/pages/refreshData.js"></script>
+    <script src="js/store/catalog.js"></script>
+    <script src="js/pages/store.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

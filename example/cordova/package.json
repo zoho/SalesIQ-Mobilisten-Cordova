@@ -1,0 +1,55 @@
+{
+  "name": "mobilisten-qa-example",
+  "displayName": "MobilistenQA",
+  "version": "1.0.0",
+  "description": "QA manual-testing harness for the @cordova-zohosalesiq/mobilisten plugin family (core, mobilisten, mobilisten-calls).",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare:plugins": "cordova plugin add @cordova-zohosalesiq/mobilisten-core@1.0.0 @cordova-zohosalesiq/mobilisten@9.0.0 @cordova-zohosalesiq/mobilisten-calls@1.0.0",
+    "android": "cordova run android",
+    "ios": "cordova run ios",
+    "build:android": "cordova build android",
+    "build:ios": "cordova build ios"
+  },
+  "keywords": [
+    "ecosystem:cordova",
+    "mobilisten",
+    "salesiq",
+    "qa",
+    "ionic"
+  ],
+  "author": "Zoho SalesIQ",
+  "license": "MIT",
+  "cordova": {
+    "plugins": {
+      "cordova-plugin-android-permissions": {},
+      "cordova-plugin-firebase-messaging": {
+        "ANDROID_FIREBASE_BOM_VERSION": "32.5.0",
+        "IOS_FIREBASE_POD_VERSION": "10.29.0"
+      },
+      "cordova-plugin-mobilisten-push": {},
+      "@cordova-zohosalesiq/mobilisten-core": {},
+      "@cordova-zohosalesiq/mobilisten": {},
+      "@cordova-zohosalesiq/mobilisten-calls": {}
+    },
+    "platforms": [
+      "android",
+      "ios"
+    ]
+  },
+  "dependencies": {
+    "cordova-plugin-android-permissions": "^1.1.5"
+  },
+  "devDependencies": {
+    "@cordova-zohosalesiq/mobilisten": "^9.0.0",
+    "@cordova-zohosalesiq/mobilisten-calls": "^1.0.0",
+    "@cordova-zohosalesiq/mobilisten-core": "^1.0.0",
+    "cordova-android": "^15.1.0",
+    "cordova-ios": "^8.1.1",
+    "cordova-plugin-firebase-messaging": "^8.0.1",
+    "cordova-plugin-mobilisten-push": "file:local-plugins/cordova-plugin-mobilisten-push",
+    "cordova-support-android-plugin": "~2.0.4"
+  }
+}

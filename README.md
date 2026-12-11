@@ -1,44 +1,72 @@
-[![SupportedLanguages](https://img.shields.io/badge/Platforms-iOS%20%7C%20%20Android-green.svg)](https://www.zoho.com/salesiq/help/developer-section/cordova-ionic-installation.html) [![Version](https://img.shields.io/badge/version-8.3.0-blue.svg)](https://mobilisten.io/) [![Mobilisten NPM CD](https://github.com/zoho/SalesIQ-Mobilisten-Cordova/workflows/Mobilisten%20NPM%20CD/badge.svg)](https://github.com/zoho/SalesIQ-Mobilisten-Cordova/actions?query=workflow%3A%22Mobilisten+NPM+CD%22)
+[![SupportedLanguages](https://img.shields.io/badge/Platforms-iOS%20%7C%20%20Android-green.svg)](https://www.zoho.com/salesiq/help/developer-section/cordova-ionic-installation.html) [![Version](https://img.shields.io/badge/version-9.0.0-blue.svg)](https://www.npmjs.com/package/@cordova-zohosalesiq/mobilisten)
 
 # SalesIQ Mobilisten SDK - Cordova Plugin
 
-Connect with customers at every step of their journey. Give them the best in-app live chat experience with Mobilisten. Mobilisten enables customers to reach you from any screen on your app, get their questions answered, and make better purchase decisions.  
+Connect with customers at every step of their journey. Give them the best in-app live chat experience with Mobilisten. Mobilisten enables customers to reach you from any screen on your app, get their questions answered, and make better purchase decisions.
 
 
 ## Getting Started
 
-**Mobilisten** comes with a set of highly configurable APIs to suit your needs. Get started by generating an `App` and `Access` key for your app from the SalesIQ console.
+**Mobilisten** comes with a set of highly configurable APIs to suit your needs. Get started by generating an App Key and Access Key for your app in the SalesIQ console.
 
 
 ## Requirements
 
-**iOS**: iOS 13 or above is required. The minimum version of Xcode required is Xcode 13.
+**iOS**: iOS 15.0 or later. Build with Xcode 26 or later.
 
-**Android**: `minSdkVersion` 21 or above is required.
+**Android**: `minSdkVersion` 24 or later, compiled against and targeting SDK 36, built with JDK 17 or later. The plugin turns on Kotlin support for your Android build.
+
+**Cordova**: Cordova CLI 13 or later, with the `cordova-android` 15.0 or later platform and the `cordova-ios` 8.0 or later platform. These platform versions need Node.js 20.17 or later.
 
 
 ## Installation
 
-You can integrate Mobilisten to your existing [Apache Cordova](https://cordova.apache.org/)/[PhoneGap](https://phonegap.com/)/[Ionic](https://ionicframework.com/) applications.
+You can add Mobilisten to your [Apache Cordova](https://cordova.apache.org/) and [Ionic](https://ionicframework.com/) apps. The SDK comes as three plugins:
 
-#### Installation and Integration Steps
+| Plugin | What it adds |
+|--------|--------------|
+| `@cordova-zohosalesiq/mobilisten` | Chat, the launcher, the Knowledge Base, and notifications, through the global `ZohoSalesIQ` object. |
+| `@cordova-zohosalesiq/mobilisten-core` | Shared types and helpers, through the global `ZohoSalesIQCore` object. The main plugin adds it for you. |
+| `@cordova-zohosalesiq/mobilisten-calls` | Voice calls, through the global `ZohoSalesIQCalls` object. Add it only if your app uses calls. |
 
-**Cordova Projects**
-```ruby
-cordova plugin add https://github.com/zoho/SalesIQ-Mobilisten-Cordova.git
+**Cordova projects**
+```bash
+cordova plugin add @cordova-zohosalesiq/mobilisten
+cordova plugin add @cordova-zohosalesiq/mobilisten-calls
 ```
 
-**Ionic Projects**
-```ruby
-ionic cordova plugin add https://github.com/zoho/SalesIQ-Mobilisten-Cordova.git
+**Ionic projects**
+```bash
+ionic cordova plugin add @cordova-zohosalesiq/mobilisten
+ionic cordova plugin add @cordova-zohosalesiq/mobilisten-calls
 ```
 
-**Ionic React Projects using Capacitor**
-```ruby
-npm install https://github.com/zoho/SalesIQ-Mobilisten-Cordova.git
+**Ionic projects that use Capacitor**
+```bash
+npm install @cordova-zohosalesiq/mobilisten-core @cordova-zohosalesiq/mobilisten @cordova-zohosalesiq/mobilisten-calls
 npx cap sync
 ```
 
+Leave out `mobilisten-calls` if your app does not use voice calls. Capacitor does not install a Cordova
+plugin's dependencies, so install `mobilisten-core` yourself.
+
+**Android: register the plugin callbacks**
+
+On Android, a push notification can start your app without loading the plugins. So call
+`ZohoSalesIQPlugin.registerCallbacks(this)` from your app's `Application` class, before `super.onCreate()`.
+If you use calls, also call `ZohoSalesIQCallsPlugin.registerCallbacks(this)`. The Getting started section
+of the documentation shows how to add the class in a Cordova or Capacitor project.
+
+### Upgrading from `cordova-zohosalesiq-mobilisten`
+
+The plugin used to be published as `cordova-zohosalesiq-mobilisten` (version 8.3.0 and earlier). Remove it before you add the new plugin, because both contain the same native files:
+
+```bash
+cordova plugin rm cordova-zohosalesiq-mobilisten
+cordova plugin add @cordova-zohosalesiq/mobilisten
+```
+
+The new plugin has breaking API changes. Read the Migration guide in the documentation before you upgrade.
 
 Find our detailed installation guide [here](https://www.zoho.com/salesiq/help/developer-section/cordova-ionic-installation.html).
 

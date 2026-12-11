@@ -1,0 +1,3 @@
+/* String overrides for the sample app. The Core & Config screen registers this file with
+   ZohoSalesIQ.registerLocalizationFileForiOS('MobilistenLocalizable'). Each key is an iOS SDK key. */
+"livechat.inputfield.messageplaceholder" = "Type your message to the QA team";

@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<plugin id="@cordova-zohosalesiq/mobilisten-core" version="1.0.0"
+    xmlns="http://apache.org/cordova/ns/plugins/1.0">
+    <name>ZohoSalesIQCore</name>
+    <description>Core module for the Cordova Zoho SalesIQ Mobilisten plugin. Provides shared JS types, enums and helpers plus the underlying MobilistenCore native dependency.</description>
+
+    <!-- The iOS sources need cordova-ios 8: its template sets the Swift version, the iOS 15 deployment
+         target the pods need, and the UIScene lifecycle that apps built with the latest iOS SDK must use.
+         The Android SDK needs cordova-android 15: its Kotlin, Gradle plugin and SDK 36 versions are the
+         first that build the SDK's libraries, and SDK 36 is the target level Google Play requires. -->
+    <engines>
+        <engine name="cordova-ios" version=">=8.0.0" />
+        <engine name="cordova-android" version=">=15.0.0" />
+    </engines>
+
+    <js-module name="ZohoSalesIQCore" src="www/ZohoSalesIQCore.js">
+        <clobbers target="ZohoSalesIQCore" />
+    </js-module>
+
+    <platform name="ios">
+        <podspec>
+            <config>
+                <source url="https://github.com/CocoaPods/Specs.git" />
+            </config>
+            <pods use-frameworks="true">
+                <!-- MobilistenCore ships inside the Mobilisten pod from the 11.x train;
+                     depend on Mobilisten and `import MobilistenCore` from it. -->
+                <pod name="Mobilisten" spec="11.1.0" />
+            </pods>
+        </podspec>
+        <config-file parent="/*" target="config.xml">
+            <feature name="ZohoSalesIQCorePlugin">
+                <param name="ios-package" value="ZohoSalesIQCorePlugin" />
+            </feature>
+        </config-file>
+        <source-file src="src/ios/ZohoSalesIQCorePlugin.swift" />
+    </platform>
+
+    <platform name="android">
+        <framework custom="true" src="src/android/zohosalesiq-core.gradle" type="gradleReference" />
+        <config-file parent="/*" target="res/xml/config.xml">
+            <feature name="ZohoSalesIQCorePlugin">
+                <param name="android-package" value="com.zohosalesiq.mobilisten.core.ZohoSalesIQCorePlugin" />
+            </feature>
+        </config-file>
+        <!-- The core and calls plugins ship Kotlin sources, and the main plugin's Java imports them, so
+             the app must compile Kotlin. cordova-android leaves Kotlin off by default. -->
+        <config-file parent="/*" target="config.xml">
+            <preference name="GradlePluginKotlinEnabled" value="true" />
+        </config-file>
+        <config-file parent="/*" target="AndroidManifest.xml" />
+        <source-file src="src/android/ZohoSalesIQCorePlugin.kt" target-dir="java/com/zohosalesiq/mobilisten/core" />
+        <!-- R8 keep rules for a minified release build. zohosalesiq-core.gradle adds them to the app. -->
+        <resource-file src="src/android/zohosalesiq-proguard-rules.pro" target="zohosalesiq-proguard-rules.pro" />
+    </platform>
+</plugin>

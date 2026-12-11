@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MobilistenQA</string>
+    <string name="title_activity_main">MobilistenQA</string>
+    <string name="package_name">com.zoho.salesiq.mobilisten.showcase</string>
+    <string name="custom_url_scheme">com.zoho.salesiq.mobilisten.showcase</string>
+</resources>
