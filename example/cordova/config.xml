@@ -117,12 +117,16 @@
         <!-- Push/VoIP background execution (parity with the RN sample's Info.plist). "remote-notification"
              keeps chat push wake-ups working; "voip" lets an incoming SalesIQ call wake the app via
              PushKit even when backgrounded/terminated; "audio" keeps call audio playing after the
-             visitor leaves the app. cordova-ios merges this into *-Info.plist. -->
+             visitor leaves the app; "processing" allows background processing tasks; "bluetooth-central"
+             keeps Bluetooth LE accessories, such as a headset, connected in the background.
+             cordova-ios merges this into *-Info.plist. -->
         <config-file target="*-Info.plist" parent="UIBackgroundModes">
             <array>
                 <string>audio</string>
                 <string>remote-notification</string>
                 <string>voip</string>
+                <string>processing</string>
+                <string>bluetooth-central</string>
             </array>
         </config-file>
 
