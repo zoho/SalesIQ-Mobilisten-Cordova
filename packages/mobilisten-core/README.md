@@ -1,8 +1,8 @@
-[![Platforms](https://img.shields.io/badge/Platforms-iOS%20%7C%20Android-green.svg)](https://www.zoho.com/salesiq/help/developer-section/cordova-ionic-installation.html) [![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://www.npmjs.com/package/@cordova-zohosalesiq/mobilisten-core)
+[![Platforms](https://img.shields.io/badge/Platforms-iOS%20%7C%20Android-green.svg)](https://www.zoho.com/salesiq/help/developer-section/cordova-ionic-installation.html) [![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://www.npmjs.com/package/@zohocorp/cordova-salesiq-mobilisten-core)
 
 # Zoho SalesIQ Cordova SDK (Mobilisten): core plugin
 
-`@cordova-zohosalesiq/mobilisten-core` is the core plugin of the Zoho SalesIQ Cordova SDK (Mobilisten).
+`@zohocorp/cordova-salesiq-mobilisten-core` is the core plugin of the Zoho SalesIQ Cordova SDK (Mobilisten).
 It contains the shared types, enums, and helpers that the other two plugins use, and the native
 MobilistenCore dependency. It makes them available through the global `ZohoSalesIQCore` object.
 
@@ -10,8 +10,8 @@ You do not use this plugin on its own. It works with these plugins:
 
 | Plugin | What it adds |
 |--------|--------------|
-| [`@cordova-zohosalesiq/mobilisten`](https://www.npmjs.com/package/@cordova-zohosalesiq/mobilisten) | Chat, the launcher, the Knowledge Base, and notifications, through the global `ZohoSalesIQ` object. |
-| [`@cordova-zohosalesiq/mobilisten-calls`](https://www.npmjs.com/package/@cordova-zohosalesiq/mobilisten-calls) | Voice calls, through the global `ZohoSalesIQCalls` object. |
+| [`@zohocorp/cordova-salesiq-mobilisten`](https://www.npmjs.com/package/@zohocorp/cordova-salesiq-mobilisten) | Chat, the launcher, the Knowledge Base, and notifications, through the global `ZohoSalesIQ` object. |
+| [`@zohocorp/cordova-salesiq-mobilisten-calls`](https://www.npmjs.com/package/@zohocorp/cordova-salesiq-mobilisten-calls) | Voice calls, through the global `ZohoSalesIQCalls` object. |
 
 ## Installation
 
@@ -21,7 +21,7 @@ You do not need to add this plugin yourself. The main plugin declares it as a de
 Cordova CLI adds it with the main plugin:
 
 ```bash
-cordova plugin add @cordova-zohosalesiq/mobilisten
+cordova plugin add @zohocorp/cordova-salesiq-mobilisten
 ```
 
 **Ionic with Capacitor projects**
@@ -30,12 +30,12 @@ Capacitor does not add a plugin's dependencies for you, so install the core plug
 main plugin. Then copy the plugins into the native projects:
 
 ```bash
-npm install @cordova-zohosalesiq/mobilisten-core @cordova-zohosalesiq/mobilisten
+npm install @zohocorp/cordova-salesiq-mobilisten-core @zohocorp/cordova-salesiq-mobilisten
 npx cap sync
 ```
 
 For the complete setup, including your App Key and Access Key, see the
-[@cordova-zohosalesiq/mobilisten](https://www.npmjs.com/package/@cordova-zohosalesiq/mobilisten) plugin.
+[@zohocorp/cordova-salesiq-mobilisten](https://www.npmjs.com/package/@zohocorp/cordova-salesiq-mobilisten) plugin.
 
 ## ProGuard and R8 (Android)
 

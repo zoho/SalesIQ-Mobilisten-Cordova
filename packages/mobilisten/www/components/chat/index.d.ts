@@ -1,5 +1,5 @@
 import type { SuccessCallback, ErrorCallback } from "../core";
-import type { SalesIQChatConversation, SalesIQConversation } from "@cordova-zohosalesiq/mobilisten-core";
+import type { SalesIQChatConversation, SalesIQConversation } from "@zohocorp/cordova-salesiq-mobilisten-core";
 import type { ChatComponent, ChatListFilter, SalesIQChatStartOptions } from "../types";
 /**
  * @deprecated Use `ZohoSalesIQ.Chat.setVisibility(ZohoSalesIQ.ChatComponent.SCREENSHOT, true)` instead.

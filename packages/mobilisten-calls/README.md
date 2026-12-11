@@ -1,8 +1,8 @@
-[![Platforms](https://img.shields.io/badge/Platforms-iOS%20%7C%20Android-green.svg)](https://www.zoho.com/salesiq/help/developer-section/cordova-ionic-installation.html) [![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://www.npmjs.com/package/@cordova-zohosalesiq/mobilisten-calls)
+[![Platforms](https://img.shields.io/badge/Platforms-iOS%20%7C%20Android-green.svg)](https://www.zoho.com/salesiq/help/developer-section/cordova-ionic-installation.html) [![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://www.npmjs.com/package/@zohocorp/cordova-salesiq-mobilisten-calls)
 
 # Zoho SalesIQ Cordova SDK (Mobilisten): voice calls
 
-`@cordova-zohosalesiq/mobilisten-calls` adds SalesIQ voice calls to your Cordova, Ionic, or Capacitor
+`@zohocorp/cordova-salesiq-mobilisten-calls` adds SalesIQ voice calls to your Cordova, Ionic, or Capacitor
 app. You use it through the global `ZohoSalesIQCalls` object, which is separate from the main
 `ZohoSalesIQ` object. With it, you can:
 
@@ -14,7 +14,7 @@ app. You use it through the global `ZohoSalesIQCalls` object, which is separate 
   which the plugin sets up for you. On Android, these are quick-reply messages.
 
 This plugin works with the main plugin,
-[`@cordova-zohosalesiq/mobilisten`](https://www.npmjs.com/package/@cordova-zohosalesiq/mobilisten).
+[`@zohocorp/cordova-salesiq-mobilisten`](https://www.npmjs.com/package/@zohocorp/cordova-salesiq-mobilisten).
 Set up the main plugin first, including your App Key and Access Key.
 
 ## Installation
@@ -22,10 +22,10 @@ Set up the main plugin first, including your App Key and Access Key.
 **Cordova and Ionic (Cordova) projects**
 
 The calls plugin declares the main plugin and the core plugin as dependencies, so the Cordova CLI adds
-`@cordova-zohosalesiq/mobilisten` and `@cordova-zohosalesiq/mobilisten-core` with it:
+`@zohocorp/cordova-salesiq-mobilisten` and `@zohocorp/cordova-salesiq-mobilisten-core` with it:
 
 ```bash
-cordova plugin add @cordova-zohosalesiq/mobilisten-calls
+cordova plugin add @zohocorp/cordova-salesiq-mobilisten-calls
 ```
 
 **Ionic with Capacitor projects**
@@ -34,7 +34,7 @@ Capacitor does not add a plugin's dependencies, so install all three plugins wit
 native projects:
 
 ```bash
-npm install @cordova-zohosalesiq/mobilisten-calls @cordova-zohosalesiq/mobilisten @cordova-zohosalesiq/mobilisten-core
+npm install @zohocorp/cordova-salesiq-mobilisten-calls @zohocorp/cordova-salesiq-mobilisten @zohocorp/cordova-salesiq-mobilisten-core
 npx cap sync
 ```
 
@@ -51,7 +51,7 @@ Your app still needs to do two things:
    text when you add the plugin:
 
    ```bash
-   cordova plugin add @cordova-zohosalesiq/mobilisten-calls --variable MICROPHONE_USAGE_DESCRIPTION="We need the microphone so you can talk to our support team." --variable BLUETOOTH_USAGE_DESCRIPTION="We use Bluetooth so you can talk through your headset."
+   cordova plugin add @zohocorp/cordova-salesiq-mobilisten-calls --variable MICROPHONE_USAGE_DESCRIPTION="We need the microphone so you can talk to our support team." --variable BLUETOOTH_USAGE_DESCRIPTION="We use Bluetooth so you can talk through your headset."
    ```
 
 2. **Add the Push Notifications capability.** VoIP notifications need the `aps-environment`

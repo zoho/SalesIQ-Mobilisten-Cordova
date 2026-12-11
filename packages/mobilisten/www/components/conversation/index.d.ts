@@ -1,5 +1,5 @@
 import type { SuccessCallback, ErrorCallback } from "../core";
-import type { SalesIQConversation, SalesIQConversationAttributes, SalesIQDepartment } from "@cordova-zohosalesiq/mobilisten-core";
+import type { SalesIQConversation, SalesIQConversationAttributes, SalesIQDepartment } from "@zohocorp/cordova-salesiq-mobilisten-core";
 /** A map of conversation field name to value, returned by the data provider's secret- and
  * display-field callbacks. */
 export interface ConversationDelegateFields {

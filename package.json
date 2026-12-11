@@ -2,7 +2,7 @@
   "name": "cordova-zohosalesiq-mobilisten-monorepo",
   "private": true,
   "version": "1.0.0",
-  "description": "Monorepo for the Cordova Zoho SalesIQ Mobilisten plugin family (@cordova-zohosalesiq/mobilisten-core, @cordova-zohosalesiq/mobilisten, @cordova-zohosalesiq/mobilisten-calls) and the Ionic + Cordova QA example app.",
+  "description": "Monorepo for the Cordova Zoho SalesIQ Mobilisten plugin family (@zohocorp/cordova-salesiq-mobilisten-core, @zohocorp/cordova-salesiq-mobilisten, @zohocorp/cordova-salesiq-mobilisten-calls) and the Ionic + Cordova QA example app.",
   "workspaces": [
     "packages/mobilisten-core",
     "packages/mobilisten",

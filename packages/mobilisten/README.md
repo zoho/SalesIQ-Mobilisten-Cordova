@@ -1,4 +1,4 @@
-[![Platforms](https://img.shields.io/badge/Platforms-iOS%20%7C%20Android-green.svg)](https://www.zoho.com/salesiq/help/developer-section/cordova-ionic-installation.html) [![Version](https://img.shields.io/badge/version-9.0.0-blue.svg)](https://www.npmjs.com/package/@cordova-zohosalesiq/mobilisten)
+[![Platforms](https://img.shields.io/badge/Platforms-iOS%20%7C%20Android-green.svg)](https://www.zoho.com/salesiq/help/developer-section/cordova-ionic-installation.html) [![Version](https://img.shields.io/badge/version-9.0.0-blue.svg)](https://www.npmjs.com/package/@zohocorp/cordova-salesiq-mobilisten)
 
 # Zoho SalesIQ Cordova SDK (Mobilisten)
 
@@ -10,9 +10,9 @@ The SDK comes as three plugins:
 
 | Plugin | What it adds |
 |--------|--------------|
-| `@cordova-zohosalesiq/mobilisten` | Chat, the launcher, the Knowledge Base, and notifications, through the global `ZohoSalesIQ` object. |
-| `@cordova-zohosalesiq/mobilisten-core` | Shared types and helpers, through the global `ZohoSalesIQCore` object. The Cordova CLI adds it with the main plugin. |
-| `@cordova-zohosalesiq/mobilisten-calls` | Voice calls, through the global `ZohoSalesIQCalls` object. Add it only if your app uses calls. |
+| `@zohocorp/cordova-salesiq-mobilisten` | Chat, the launcher, the Knowledge Base, and notifications, through the global `ZohoSalesIQ` object. |
+| `@zohocorp/cordova-salesiq-mobilisten-core` | Shared types and helpers, through the global `ZohoSalesIQCore` object. The Cordova CLI adds it with the main plugin. |
+| `@zohocorp/cordova-salesiq-mobilisten-calls` | Voice calls, through the global `ZohoSalesIQCalls` object. Add it only if your app uses calls. |
 
 ## Requirements
 
@@ -42,20 +42,20 @@ app chooses the right pair while it runs, with a `cordova.platformId` check.
 **Cordova and Ionic (Cordova) projects**
 
 ```bash
-cordova plugin add @cordova-zohosalesiq/mobilisten
+cordova plugin add @zohocorp/cordova-salesiq-mobilisten
 ```
 
-The Cordova CLI also adds the plugin's dependency, `@cordova-zohosalesiq/mobilisten-core`.
+The Cordova CLI also adds the plugin's dependency, `@zohocorp/cordova-salesiq-mobilisten-core`.
 
 **Ionic with Capacitor projects**
 
 ```bash
-npm install @cordova-zohosalesiq/mobilisten-core @cordova-zohosalesiq/mobilisten
+npm install @zohocorp/cordova-salesiq-mobilisten-core @zohocorp/cordova-salesiq-mobilisten
 npx cap sync
 ```
 
 Capacitor does not add a plugin's dependencies for you, so also install
-`@cordova-zohosalesiq/mobilisten-core`. Capacitor runs Cordova plugins through its compatibility layer,
+`@zohocorp/cordova-salesiq-mobilisten-core`. Capacitor runs Cordova plugins through its compatibility layer,
 so the same global `ZohoSalesIQ` API is available. Capacitor also needs a few settings in its native
 projects. The Capacitor apps section of the installation guide lists them.
 
@@ -69,7 +69,7 @@ add the new plugin, because both plugins contain the same native files:
 
 ```bash
 cordova plugin rm cordova-zohosalesiq-mobilisten
-cordova plugin add @cordova-zohosalesiq/mobilisten
+cordova plugin add @zohocorp/cordova-salesiq-mobilisten
 ```
 
 The new plugin renames, moves, and removes some APIs. Read the Migration guide in the documentation
@@ -129,7 +129,7 @@ initialization succeeds, inside `then()`.
 
 ## Voice calls
 
-Voice calls come in a separate plugin, `@cordova-zohosalesiq/mobilisten-calls`, which you use through
+Voice calls come in a separate plugin, `@zohocorp/cordova-salesiq-mobilisten-calls`, which you use through
 the global `ZohoSalesIQCalls` object. Add it next to the main plugin only if you use calls.
 
 ## Documentation

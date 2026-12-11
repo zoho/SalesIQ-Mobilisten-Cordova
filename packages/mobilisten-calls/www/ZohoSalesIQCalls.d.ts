@@ -1,4 +1,4 @@
-import type { SalesIQConversation } from "@cordova-zohosalesiq/mobilisten-core";
+import type { SalesIQConversation } from "@zohocorp/cordova-salesiq-mobilisten-core";
 /** A success callback invoked with a native result. */
 export type SuccessCallback<T = any> = (result: T) => void;
 /** An error callback invoked with a `{ code, message }` object on failure. */

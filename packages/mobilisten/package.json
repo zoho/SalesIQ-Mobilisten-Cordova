@@ -1,9 +1,9 @@
 {
-  "name": "@cordova-zohosalesiq/mobilisten",
+  "name": "@zohocorp/cordova-salesiq-mobilisten",
   "version": "9.0.0",
-  "description": "Cordova plugin for the Zoho SalesIQ Mobilisten SDK (chat, launcher, visitor, FAQ, knowledge base, notifications, themes). Depends on @cordova-zohosalesiq/mobilisten-core.",
+  "description": "Cordova plugin for the Zoho SalesIQ Mobilisten SDK (chat, launcher, visitor, FAQ, knowledge base, notifications, themes). Depends on @zohocorp/cordova-salesiq-mobilisten-core.",
   "cordova": {
-    "id": "@cordova-zohosalesiq/mobilisten",
+    "id": "@zohocorp/cordova-salesiq-mobilisten",
     "platforms": [
       "ios",
       "android"

@@ -5,8 +5,8 @@
 # Mobilisten sample app for Cordova
 
 This sample app shows the Zoho SalesIQ Cordova SDK (Mobilisten) at work. It uses all three plugins,
-`@cordova-zohosalesiq/mobilisten-core`, `@cordova-zohosalesiq/mobilisten`, and
-`@cordova-zohosalesiq/mobilisten-calls`, and it has a row for every public API of the three plugins.
+`@zohocorp/cordova-salesiq-mobilisten-core`, `@zohocorp/cordova-salesiq-mobilisten`, and
+`@zohocorp/cordova-salesiq-mobilisten-calls`, and it has a row for every public API of the three plugins.
 QA uses it to test each release on Android and iOS.
 
 The same web app also runs in a Capacitor shell. See the [Capacitor sample](../capacitor/README.md).
@@ -91,9 +91,9 @@ repository.
    two depend on it:
 
    ```sh
-   npm run build -w @cordova-zohosalesiq/mobilisten-core
-   npm run build -w @cordova-zohosalesiq/mobilisten
-   npm run build -w @cordova-zohosalesiq/mobilisten-calls
+   npm run build -w @zohocorp/cordova-salesiq-mobilisten-core
+   npm run build -w @zohocorp/cordova-salesiq-mobilisten
+   npm run build -w @zohocorp/cordova-salesiq-mobilisten-calls
    ```
 
 3. Add your keys, as described in [Add your App Key and Access Key](#add-your-app-key-and-access-key).
@@ -141,7 +141,7 @@ you add the plugins again:
 2. From `example/cordova/`, remove the three plugins, add them again, and prepare the platforms:
 
    ```sh
-   cordova plugin rm @cordova-zohosalesiq/mobilisten-calls @cordova-zohosalesiq/mobilisten @cordova-zohosalesiq/mobilisten-core --nosave
+   cordova plugin rm @zohocorp/cordova-salesiq-mobilisten-calls @zohocorp/cordova-salesiq-mobilisten @zohocorp/cordova-salesiq-mobilisten-core --nosave
    cordova plugin add ../../packages/mobilisten-core ../../packages/mobilisten ../../packages/mobilisten-calls --nosave
    cordova prepare
    ```

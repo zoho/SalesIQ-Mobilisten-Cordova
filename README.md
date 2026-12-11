@@ -1,4 +1,4 @@
-[![SupportedLanguages](https://img.shields.io/badge/Platforms-iOS%20%7C%20%20Android-green.svg)](https://www.zoho.com/salesiq/help/developer-section/cordova-ionic-installation.html) [![Version](https://img.shields.io/badge/version-9.0.0-blue.svg)](https://www.npmjs.com/package/@cordova-zohosalesiq/mobilisten)
+[![SupportedLanguages](https://img.shields.io/badge/Platforms-iOS%20%7C%20%20Android-green.svg)](https://www.zoho.com/salesiq/help/developer-section/cordova-ionic-installation.html) [![Version](https://img.shields.io/badge/version-9.0.0-blue.svg)](https://www.npmjs.com/package/@zohocorp/cordova-salesiq-mobilisten)
 
 # SalesIQ Mobilisten SDK - Cordova Plugin
 
@@ -25,25 +25,25 @@ You can add Mobilisten to your [Apache Cordova](https://cordova.apache.org/) and
 
 | Plugin | What it adds |
 |--------|--------------|
-| `@cordova-zohosalesiq/mobilisten` | Chat, the launcher, the Knowledge Base, and notifications, through the global `ZohoSalesIQ` object. |
-| `@cordova-zohosalesiq/mobilisten-core` | Shared types and helpers, through the global `ZohoSalesIQCore` object. The main plugin adds it for you. |
-| `@cordova-zohosalesiq/mobilisten-calls` | Voice calls, through the global `ZohoSalesIQCalls` object. Add it only if your app uses calls. |
+| `@zohocorp/cordova-salesiq-mobilisten` | Chat, the launcher, the Knowledge Base, and notifications, through the global `ZohoSalesIQ` object. |
+| `@zohocorp/cordova-salesiq-mobilisten-core` | Shared types and helpers, through the global `ZohoSalesIQCore` object. The main plugin adds it for you. |
+| `@zohocorp/cordova-salesiq-mobilisten-calls` | Voice calls, through the global `ZohoSalesIQCalls` object. Add it only if your app uses calls. |
 
 **Cordova projects**
 ```bash
-cordova plugin add @cordova-zohosalesiq/mobilisten
-cordova plugin add @cordova-zohosalesiq/mobilisten-calls
+cordova plugin add @zohocorp/cordova-salesiq-mobilisten
+cordova plugin add @zohocorp/cordova-salesiq-mobilisten-calls
 ```
 
 **Ionic projects**
 ```bash
-ionic cordova plugin add @cordova-zohosalesiq/mobilisten
-ionic cordova plugin add @cordova-zohosalesiq/mobilisten-calls
+ionic cordova plugin add @zohocorp/cordova-salesiq-mobilisten
+ionic cordova plugin add @zohocorp/cordova-salesiq-mobilisten-calls
 ```
 
 **Ionic projects that use Capacitor**
 ```bash
-npm install @cordova-zohosalesiq/mobilisten-core @cordova-zohosalesiq/mobilisten @cordova-zohosalesiq/mobilisten-calls
+npm install @zohocorp/cordova-salesiq-mobilisten-core @zohocorp/cordova-salesiq-mobilisten @zohocorp/cordova-salesiq-mobilisten-calls
 npx cap sync
 ```
 
@@ -63,7 +63,7 @@ The plugin used to be published as `cordova-zohosalesiq-mobilisten` (version 8.3
 
 ```bash
 cordova plugin rm cordova-zohosalesiq-mobilisten
-cordova plugin add @cordova-zohosalesiq/mobilisten
+cordova plugin add @zohocorp/cordova-salesiq-mobilisten
 ```
 
 The new plugin has breaking API changes. Read the Migration guide in the documentation before you upgrade.

@@ -6,8 +6,8 @@
 
 This sample app runs the Zoho SalesIQ Cordova SDK (Mobilisten) in a Capacitor 8 app. Capacitor loads
 Cordova plugins, so the app uses the same three plugins as the Cordova sample:
-`@cordova-zohosalesiq/mobilisten-core`, `@cordova-zohosalesiq/mobilisten`, and
-`@cordova-zohosalesiq/mobilisten-calls`.
+`@zohocorp/cordova-salesiq-mobilisten-core`, `@zohocorp/cordova-salesiq-mobilisten`, and
+`@zohocorp/cordova-salesiq-mobilisten-calls`.
 
 It has no web code of its own. Its `webDir` is `../cordova/www`, the web app of the
 [Cordova sample](../cordova/README.md), so every screen and every API row of that sample is here too. A

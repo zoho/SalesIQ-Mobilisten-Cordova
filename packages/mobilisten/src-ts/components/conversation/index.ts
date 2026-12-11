@@ -5,7 +5,7 @@ import type {
   SalesIQConversation,
   SalesIQConversationAttributes,
   SalesIQDepartment
-} from "@cordova-zohosalesiq/mobilisten-core";
+} from "@zohocorp/cordova-salesiq-mobilisten-core";
 import { sendEvent } from "../../toplevel"; // No I18N
 
 // ─── CONVERSATION DATA PROVIDER ─────────────────────────────────────────────────

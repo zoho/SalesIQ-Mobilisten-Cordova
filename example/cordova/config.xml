@@ -3,7 +3,7 @@
     xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0"
     xmlns:android="http://schemas.android.com/apk/res/android">
     <name>MobilistenQA</name>
-    <description>QA manual-testing harness for the @cordova-zohosalesiq/mobilisten plugin family (core, mobilisten, mobilisten-calls).</description>
+    <description>QA manual-testing harness for the @zohocorp/cordova-salesiq-mobilisten plugin family (core, mobilisten, mobilisten-calls).</description>
     <author email="support@zohosalesiq.com" href="https://www.zoho.com/salesiq/">Zoho SalesIQ</author>
 
     <content src="index.html" />
@@ -117,9 +117,7 @@
         <!-- Push/VoIP background execution (parity with the RN sample's Info.plist). "remote-notification"
              keeps chat push wake-ups working; "voip" lets an incoming SalesIQ call wake the app via
              PushKit even when backgrounded/terminated; "audio" keeps call audio playing after the
-             visitor leaves the app; "processing" allows background processing tasks; "bluetooth-central"
-             keeps Bluetooth LE accessories, such as a headset, connected in the background.
-             cordova-ios merges this into *-Info.plist. -->
+             visitor leaves the app. cordova-ios merges this into *-Info.plist. -->
         <config-file target="*-Info.plist" parent="UIBackgroundModes">
             <array>
                 <string>audio</string>

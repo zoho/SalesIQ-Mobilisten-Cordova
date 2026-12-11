@@ -1,6 +1,6 @@
 //
 //  ZohoSalesIQCorePlugin.swift
-//  @cordova-zohosalesiq/mobilisten-core
+//  @zohocorp/cordova-salesiq-mobilisten-core
 //
 
 import Foundation
@@ -26,7 +26,7 @@ class ZohoSalesIQCorePlugin: CDVPlugin {
 
     @objc(ping:)
     func ping(_ command: CDVInvokedUrlCommand) {
-        let result = CDVPluginResult(status: .ok, messageAs: "@cordova-zohosalesiq/mobilisten-core")
+        let result = CDVPluginResult(status: .ok, messageAs: "@zohocorp/cordova-salesiq-mobilisten-core")
         self.commandDelegate?.send(result, callbackId: command.callbackId)
     }
 

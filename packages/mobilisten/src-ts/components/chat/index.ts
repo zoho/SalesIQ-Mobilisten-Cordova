@@ -1,7 +1,7 @@
 import exec = require("cordova/exec"); // No I18N
 import { serviceName, invoke } from "../core"; // No I18N
 import type { SuccessCallback, ErrorCallback } from "../core";
-import type { SalesIQChatConversation, SalesIQConversation } from "@cordova-zohosalesiq/mobilisten-core";
+import type { SalesIQChatConversation, SalesIQConversation } from "@zohocorp/cordova-salesiq-mobilisten-core";
 import type { ChatComponent, ChatListFilter, SalesIQChatStartOptions } from "../types";
 
 /**

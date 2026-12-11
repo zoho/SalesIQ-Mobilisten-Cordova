@@ -1,7 +1,7 @@
 {
-  "name": "@cordova-zohosalesiq/mobilisten-core",
+  "name": "@zohocorp/cordova-salesiq-mobilisten-core",
   "version": "1.0.0",
-  "description": "Core module for the Cordova Zoho SalesIQ Mobilisten plugin. Provides shared JS types, enums, helpers, and the underlying MobilistenCore native dependency used by @cordova-zohosalesiq/mobilisten and @cordova-zohosalesiq/mobilisten-calls.",
+  "description": "Core module for the Cordova Zoho SalesIQ Mobilisten plugin. Provides shared JS types, enums, helpers, and the underlying MobilistenCore native dependency used by @zohocorp/cordova-salesiq-mobilisten and @zohocorp/cordova-salesiq-mobilisten-calls.",
   "types": "www/ZohoSalesIQCore.d.ts",
   "files": [
     "plugin.xml",
@@ -17,7 +17,7 @@
     "watch": "tsc -p tsconfig.json --watch"
   },
   "cordova": {
-    "id": "@cordova-zohosalesiq/mobilisten-core",
+    "id": "@zohocorp/cordova-salesiq-mobilisten-core",
     "platforms": [
       "ios",
       "android"

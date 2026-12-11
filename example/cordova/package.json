@@ -2,12 +2,12 @@
   "name": "mobilisten-qa-example",
   "displayName": "MobilistenQA",
   "version": "1.0.0",
-  "description": "QA manual-testing harness for the @cordova-zohosalesiq/mobilisten plugin family (core, mobilisten, mobilisten-calls).",
+  "description": "QA manual-testing harness for the @zohocorp/cordova-salesiq-mobilisten plugin family (core, mobilisten, mobilisten-calls).",
   "main": "index.js",
   "private": true,
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "prepare:plugins": "cordova plugin add @cordova-zohosalesiq/mobilisten-core@1.0.0 @cordova-zohosalesiq/mobilisten@9.0.0 @cordova-zohosalesiq/mobilisten-calls@1.0.0",
+    "prepare:plugins": "cordova plugin add @zohocorp/cordova-salesiq-mobilisten-core@1.0.0 @zohocorp/cordova-salesiq-mobilisten@9.0.0 @zohocorp/cordova-salesiq-mobilisten-calls@1.0.0",
     "android": "cordova run android",
     "ios": "cordova run ios",
     "build:android": "cordova build android",
@@ -30,9 +30,9 @@
         "IOS_FIREBASE_POD_VERSION": "10.29.0"
       },
       "cordova-plugin-mobilisten-push": {},
-      "@cordova-zohosalesiq/mobilisten-core": {},
-      "@cordova-zohosalesiq/mobilisten": {},
-      "@cordova-zohosalesiq/mobilisten-calls": {}
+      "@zohocorp/cordova-salesiq-mobilisten-core": {},
+      "@zohocorp/cordova-salesiq-mobilisten": {},
+      "@zohocorp/cordova-salesiq-mobilisten-calls": {}
     },
     "platforms": [
       "android",
@@ -43,9 +43,9 @@
     "cordova-plugin-android-permissions": "^1.1.5"
   },
   "devDependencies": {
-    "@cordova-zohosalesiq/mobilisten": "^9.0.0",
-    "@cordova-zohosalesiq/mobilisten-calls": "^1.0.0",
-    "@cordova-zohosalesiq/mobilisten-core": "^1.0.0",
+    "@zohocorp/cordova-salesiq-mobilisten": "^9.0.0",
+    "@zohocorp/cordova-salesiq-mobilisten-calls": "^1.0.0",
+    "@zohocorp/cordova-salesiq-mobilisten-core": "^1.0.0",
     "cordova-android": "^15.1.0",
     "cordova-ios": "^8.1.1",
     "cordova-plugin-firebase-messaging": "^8.0.1",

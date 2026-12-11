@@ -2,7 +2,7 @@ import type {
   ChatStatus,
   SalesIQCallViewMode,
   SalesIQConversationAttributes
-} from "@cordova-zohosalesiq/mobilisten-core";
+} from "@zohocorp/cordova-salesiq-mobilisten-core";
 
 // ─── Callback convention ───────────────────────────────────────────────────────
 // Every public method is a thin cordova.exec() bridge and takes the standard Cordova

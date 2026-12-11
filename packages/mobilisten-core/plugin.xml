@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<plugin id="@cordova-zohosalesiq/mobilisten-core" version="1.0.0"
+<plugin id="@zohocorp/cordova-salesiq-mobilisten-core" version="1.0.0"
     xmlns="http://apache.org/cordova/ns/plugins/1.0">
     <name>ZohoSalesIQCore</name>
     <description>Core module for the Cordova Zoho SalesIQ Mobilisten plugin. Provides shared JS types, enums and helpers plus the underlying MobilistenCore native dependency.</description>

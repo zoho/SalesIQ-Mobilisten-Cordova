@@ -2,7 +2,7 @@
   "name": "mobilisten-capacitor-example",
   "displayName": "MobilistenQA",
   "version": "1.0.0",
-  "description": "Capacitor sample for the @cordova-zohosalesiq/mobilisten plugin family. It runs the web app of the Cordova sample (../cordova/www) in a Capacitor shell.",
+  "description": "Capacitor sample for the @zohocorp/cordova-salesiq-mobilisten plugin family. It runs the web app of the Cordova sample (../cordova/www) in a Capacitor shell.",
   "private": true,
   "scripts": {
     "build": "node ../../node_modules/typescript/bin/tsc -p ../cordova/tsconfig.json",
@@ -18,9 +18,9 @@
     "@capacitor/android": "^8.6.0",
     "@capacitor/core": "^8.6.0",
     "@capacitor/ios": "^8.6.0",
-    "@cordova-zohosalesiq/mobilisten": "^9.0.0",
-    "@cordova-zohosalesiq/mobilisten-calls": "^1.0.0",
-    "@cordova-zohosalesiq/mobilisten-core": "^1.0.0",
+    "@zohocorp/cordova-salesiq-mobilisten": "^9.0.0",
+    "@zohocorp/cordova-salesiq-mobilisten-calls": "^1.0.0",
+    "@zohocorp/cordova-salesiq-mobilisten-core": "^1.0.0",
     "cordova-plugin-android-permissions": "^1.1.5",
     "cordova-plugin-mobilisten-push": "file:../cordova/local-plugins/cordova-plugin-mobilisten-push"
   },

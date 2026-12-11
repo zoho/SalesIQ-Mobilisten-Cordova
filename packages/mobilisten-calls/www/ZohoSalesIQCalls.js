@@ -259,7 +259,7 @@ function handleVOIPNotificationAction(info, callback) {
     [info || {}]);
 }
 // Event handling — thin wrapper on top of the core listener registry so consumers
-// can subscribe to call events without depending on @cordova-zohosalesiq/mobilisten-core.
+// can subscribe to call events without depending on @zohocorp/cordova-salesiq-mobilisten-core.
 const ZSIQ_CALLS_EVENT_LISTENER = "ZSIQ_CALLS_EVENT_LISTENER"; // No I18N
 const listeners = [];
 /**

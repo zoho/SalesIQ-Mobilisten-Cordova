@@ -1,6 +1,6 @@
 //
 //  ZohoSalesIQCallsPlugin.swift
-//  @cordova-zohosalesiq/mobilisten-calls
+//  @zohocorp/cordova-salesiq-mobilisten-calls
 //
 //  Translated from the React Native RNZohoSalesIQMobilistenCalls module.
 //

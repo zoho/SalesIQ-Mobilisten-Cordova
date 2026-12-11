@@ -5,7 +5,7 @@
 // www/ZohoSalesIQCalls.js plus www/ZohoSalesIQCalls.d.ts.
 
 import exec = require("cordova/exec"); // No I18N
-import type { SalesIQConversation } from "@cordova-zohosalesiq/mobilisten-core";
+import type { SalesIQConversation } from "@zohocorp/cordova-salesiq-mobilisten-core";
 
 const serviceName = "ZohoSalesIQCallsPlugin"; // No I18N
 
@@ -331,7 +331,7 @@ export function handleVOIPNotificationAction(
 }
 
 // Event handling — thin wrapper on top of the core listener registry so consumers
-// can subscribe to call events without depending on @cordova-zohosalesiq/mobilisten-core.
+// can subscribe to call events without depending on @zohocorp/cordova-salesiq-mobilisten-core.
 const ZSIQ_CALLS_EVENT_LISTENER = "ZSIQ_CALLS_EVENT_LISTENER"; // No I18N
 
 /** The payload delivered to {@link addListener} callbacks. */

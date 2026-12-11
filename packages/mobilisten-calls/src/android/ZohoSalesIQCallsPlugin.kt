@@ -18,7 +18,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Cordova bridge for the @cordova-zohosalesiq/mobilisten-calls package.
+ * Cordova bridge for the @zohocorp/cordova-salesiq-mobilisten-calls package.
  *
  * Translated from React Native's RNZohoSalesIQCalls. All Calls APIs available
  * to JS via the `ZohoSalesIQCalls` clobber are dispatched through this plugin.

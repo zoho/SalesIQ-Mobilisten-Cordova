@@ -1,4 +1,4 @@
-import type { ChatStatus, SalesIQCallViewMode, SalesIQConversationAttributes } from "@cordova-zohosalesiq/mobilisten-core";
+import type { ChatStatus, SalesIQCallViewMode, SalesIQConversationAttributes } from "@zohocorp/cordova-salesiq-mobilisten-core";
 /**
  * Lifecycle / interaction events dispatched to listeners registered through
  * {@link addEventListener}. Each value is the event name string delivered to the callback.

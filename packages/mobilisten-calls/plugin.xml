@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<plugin id="@cordova-zohosalesiq/mobilisten-calls" version="1.0.0"
+<plugin id="@zohocorp/cordova-salesiq-mobilisten-calls" version="1.0.0"
     xmlns="http://apache.org/cordova/ns/plugins/1.0">
     <name>ZohoSalesIQCalls</name>
     <description>Calls module for the Cordova Zoho SalesIQ Mobilisten plugin. Provides voice calling APIs on top of the Mobilisten SDK.</description>
@@ -13,8 +13,8 @@
         <engine name="cordova-android" version=">=15.0.0" />
     </engines>
 
-    <dependency id="@cordova-zohosalesiq/mobilisten-core" version="^1.0.0" />
-    <dependency id="@cordova-zohosalesiq/mobilisten" version="^9.0.0" />
+    <dependency id="@zohocorp/cordova-salesiq-mobilisten-core" version="^1.0.0" />
+    <dependency id="@zohocorp/cordova-salesiq-mobilisten" version="^9.0.0" />
 
     <js-module name="ZohoSalesIQCalls" src="www/ZohoSalesIQCalls.js">
         <clobbers target="ZohoSalesIQCalls" />
