@@ -9,14 +9,14 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Cordova service for the @zohocorp/cordova-salesiq-mobilisten-core plugin.
+ * Cordova service for the @zoho-corp/cordova-salesiq-mobilisten-core plugin.
  *
  * The Core package is primarily a JS-only contract (shared types, helpers and
  * the cross-module listener registry) plus the `mobilisten-core` native AAR
  * dependency declared through `zohosalesiq-core.gradle`.
  *
  * The actual Cordova action APIs are exposed by the dependent plugins
- * (`@zohocorp/cordova-salesiq-mobilisten` and `@zohocorp/cordova-salesiq-mobilisten-calls`).
+ * (`@zoho-corp/cordova-salesiq-mobilisten` and `@zoho-corp/cordova-salesiq-mobilisten-calls`).
  * This service exists so the Cordova plugin discovery system picks up Core as
  * a runtime artefact and can route the optional `ping` no-op used by sample
  * apps to verify Core is installed. It also hosts serializers shared by the
@@ -27,7 +27,7 @@ class ZohoSalesIQCorePlugin : CordovaPlugin() {
     override fun execute(action: String, args: JSONArray, callbackContext: CallbackContext): Boolean {
         return when (action) {
             "ping" -> {
-                callbackContext.success("@zohocorp/cordova-salesiq-mobilisten-core")
+                callbackContext.success("@zoho-corp/cordova-salesiq-mobilisten-core")
                 true
             }
             else -> false

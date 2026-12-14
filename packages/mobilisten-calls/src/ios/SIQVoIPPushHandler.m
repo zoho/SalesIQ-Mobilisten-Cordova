@@ -1,6 +1,6 @@
 //
 //  SIQVoIPPushHandler.m
-//  @zohocorp/cordova-salesiq-mobilisten-calls
+//  @zoho-corp/cordova-salesiq-mobilisten-calls
 //
 //  Registers for VoIP (PushKit) pushes and forwards the token + incoming payloads to the Calls SDK,
 //  matching the RN sample's AppDelegate implementation

@@ -1,6 +1,6 @@
 //
 //  SIQVoIPPushHandler.h
-//  @zohocorp/cordova-salesiq-mobilisten-calls
+//  @zoho-corp/cordova-salesiq-mobilisten-calls
 //
 //  VoIP (PushKit) hook for Cordova apps. Cordova regenerates the AppDelegate, so this plugin-owned
 //  handler installs itself from +load and registers when the app finishes launching, instead of
